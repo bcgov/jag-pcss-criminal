@@ -61,7 +61,7 @@ public class DemsCasesController {
             throws JsonProcessingException {
         try {
             UriComponentsBuilder builder =
-                    UriComponentsBuilder.fromHttpUrl(demsProperties.getHost() + "rccids")
+                    UriComponentsBuilder.fromUriString(demsProperties.getHost() + "rccids")
                             .queryParam(
                                     "requestAgencyIdentifierId",
                                     getDemsCasesRequest.getRequestAgencyIdentifierId())
@@ -135,7 +135,7 @@ public class DemsCasesController {
                 body = new HttpEntity<>(rccIds, new HttpHeaders());
 
                 UriComponentsBuilder islBuilder =
-                        UriComponentsBuilder.fromHttpUrl(caseLookupProperties.getHost());
+                        UriComponentsBuilder.fromUriString(caseLookupProperties.getHost());
 
                 HttpEntity<CaseHyperLinkerLookupResponse> resp =
                         restTemplateCaseLookup.exchange(

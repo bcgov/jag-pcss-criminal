@@ -53,7 +53,7 @@ public class FileController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetClosedFileRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_CLOSED_FILE)
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_CLOSED_FILE)
                         .queryParam(
                                 Keys.QUERY_AGENCY_IDENTIFIER, getClosedFileRequest.getAgencyId())
                         .queryParam(
@@ -125,7 +125,7 @@ public class FileController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetFileDetailCriminalRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_FILE_DETAIL)
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_FILE_DETAIL)
                         .queryParam(
                                 Keys.QUERY_AGENCY_IDENTIFIER,
                                 getFileDetailCriminalRequest.getRequestAgencyIdentifierId())
@@ -208,7 +208,7 @@ public class FileController {
                                         .GetFileDetailCriminalRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_SECURE_FILE_DETAIL)
                         .queryParam(
                                 Keys.QUERY_AGENCY_IDENTIFIER,
@@ -287,7 +287,7 @@ public class FileController {
                         : new ca.bc.gov.open.wsdl.pcss.one.SetFileNoteRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_FILE_NOTE);
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_FILE_NOTE);
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetFileNoteRequest> body =
                 new HttpEntity<>(setFileNoteRequest, new HttpHeaders());
@@ -346,7 +346,7 @@ public class FileController {
                         : new ca.bc.gov.open.wsdl.pcss.one.SetFilesNoteRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_FILES_NOTE);
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_FILES_NOTE);
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetFilesNoteRequest> body =
                 new HttpEntity<>(setFilesNoteRequest, new HttpHeaders());
@@ -399,7 +399,7 @@ public class FileController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetMergedParticipantsRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_PARTICIPANT_MERGED_PARTICIPANTS)
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_PARTICIPANT_MERGED_PARTICIPANTS)
                         .queryParam(Keys.QUERY_TO_DATE, getMergedParticipantsRequest.getToDate())
                         .queryParam(Keys.QUERY_FROM_DATE, getMergedParticipantsRequest.getFromDate());
 

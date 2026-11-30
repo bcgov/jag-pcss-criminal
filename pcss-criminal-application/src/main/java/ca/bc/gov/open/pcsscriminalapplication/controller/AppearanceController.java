@@ -59,7 +59,7 @@ public class AppearanceController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetAppearanceCriminalRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_APPEARANCE)
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_APPEARANCE)
                         .queryParam(
                                 Keys.QUERY_APPEARANCE_ID,
                                 getAppearanceCriminalRequest.getAppearanceId())
@@ -145,7 +145,7 @@ public class AppearanceController {
                                         .GetAppearanceCriminalApprMethodRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_APPEARANCE_METHOD)
                         .queryParam(
                                 Keys.QUERY_APPEARANCE_ID,
@@ -226,7 +226,7 @@ public class AppearanceController {
                                         .GetAppearanceCriminalApprMethodSecureRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_APPEARANCE_METHOD_SECURE)
                         .queryParam(
                                 Keys.QUERY_AGENT_ID,
@@ -322,7 +322,7 @@ public class AppearanceController {
                                         .GetAppearanceCriminalCountRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_APPEARANCE_COUNT)
                         .queryParam(
                                 Keys.QUERY_APPEARANCE_ID,
@@ -401,7 +401,7 @@ public class AppearanceController {
                                         .GetAppearanceCriminalCountSecureRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_APPEARANCE_COUNT_SECURE)
                         .queryParam(
                                 Keys.QUERY_AGENT_ID,
@@ -494,7 +494,7 @@ public class AppearanceController {
                                         .GetAppearanceCriminalResourceRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_APPEARANCE_RESOURCE)
                         .queryParam(
                                 Keys.QUERY_APPEARANCE_ID,
@@ -571,7 +571,7 @@ public class AppearanceController {
                                         .GetAppearanceCriminalSecureRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_APPEARANCE_SECURE)
                         .queryParam(
                                 Keys.QUERY_AGENT_ID,
@@ -667,7 +667,7 @@ public class AppearanceController {
                         : new ca.bc.gov.open.wsdl.pcss.one.SetAppearanceCriminalRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_APPEARANCE);
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_APPEARANCE);
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetAppearanceCriminalRequest> body =
                 new HttpEntity<>(setAppearanceCriminalRequest, new HttpHeaders());
@@ -741,7 +741,7 @@ public class AppearanceController {
                                         .SetAppearanceMethodCriminalRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                         pcssProperties.getHost() + Keys.ORDS_APPEARANCE_METHOD);
 
         HttpEntity<ca.bc.gov.open.wsdl.pcss.one.SetAppearanceMethodCriminalRequest> body =

@@ -59,7 +59,7 @@ public class PersonnelController {
                                         .GetPersonnelAvailabilityRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_PERSONNEL_AVAILABILITY)
                         .queryParam(
                                 Keys.QUERY_AGENCY_IDENTIFIER,
@@ -151,7 +151,7 @@ public class PersonnelController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetPersonnelAvailDetailRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_PERSONNEL_DETAIL)
                         .queryParam(
                                 Keys.QUERY_AGENT_ID,
@@ -237,7 +237,7 @@ public class PersonnelController {
                         : new ca.bc.gov.open.wsdl.pcss.one.GetPersonnelSearchRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_PERSONNEL_SEARCH)
                         .queryParam(
                                 Keys.QUERY_AGENT_ID,
