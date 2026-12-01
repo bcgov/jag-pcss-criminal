@@ -1,13 +1,10 @@
 package ca.bc.gov.open.pcsscriminalapplication.observability;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.actuate.health.Health;
-import org.springframework.boot.actuate.health.HealthEndpoint;
+import org.springframework.boot.health.contributor.Status;
 import org.springframework.http.HttpStatus;
 
 class MainPortHealthControllerTest {
@@ -21,18 +18,14 @@ class MainPortHealthControllerTest {
 
     @Test
     void returnsOkForUpHealth() {
-        HealthEndpoint healthEndpoint = mock(HealthEndpoint.class);
-        when(healthEndpoint.health()).thenReturn(Health.up().build());
-        var response = new MainPortHealthController(Optional.of(healthEndpoint)).health();
+        var response = new MainPortHealthController(() -> Status.UP).health();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).containsEntry("status", "UP");
     }
 
     @Test
     void returnsServiceUnavailableForNonUpHealth() {
-        HealthEndpoint healthEndpoint = mock(HealthEndpoint.class);
-        when(healthEndpoint.health()).thenReturn(Health.down().build());
-        var response = new MainPortHealthController(Optional.of(healthEndpoint)).health();
+        var response = new MainPortHealthController(() -> Status.DOWN).health();
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
         assertThat(response.getBody()).containsEntry("status", "DOWN");
     }

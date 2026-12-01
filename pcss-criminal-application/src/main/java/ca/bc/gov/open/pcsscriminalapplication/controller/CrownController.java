@@ -65,7 +65,7 @@ public class CrownController {
                         : new GetCrownAssignmentRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_CROWN_ASSIGNMENT)
                         .queryParam(
                                 Keys.QUERY_PART_ID, getCrownAssignmentRequest.getRequestPartId())
@@ -137,7 +137,7 @@ public class CrownController {
                         : new SetCounselDetailCriminalRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                         pcssProperties.getHost() + Keys.ORDS_COUNSEL_DETAIL_CRIMINAL);
 
         HttpEntity<SetCounselDetailCriminalRequest> body =
@@ -203,7 +203,7 @@ public class CrownController {
                         : new SetCrownAssignmentRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                         pcssProperties.getHost() + Keys.ORDS_CROWN_ASSIGNMENT);
 
         HttpEntity<SetCrownAssignmentRequest> body = new HttpEntity<>(setCrownAssignmentRequest);
@@ -268,7 +268,7 @@ public class CrownController {
                         : new SetCrownFileDetailRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                         pcssProperties.getHost() + Keys.ORDS_CROWN_FILE_DETAIL);
 
         HttpEntity<SetCrownFileDetailRequest> body = new HttpEntity<>(setCrownFileDetailRequest);

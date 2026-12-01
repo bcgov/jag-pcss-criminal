@@ -12,7 +12,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 @EnableWebSecurity
 @Configuration
@@ -34,9 +34,9 @@ public class SecurityConfig {
         http.authorizeHttpRequests(
                 authorizeRequests ->
                         authorizeRequests
-                                .requestMatchers(new AntPathRequestMatcher("/error"))
+                                .requestMatchers(PathPatternRequestMatcher.withDefaults().matcher("/error"))
                                 .permitAll()
-                                .requestMatchers(new AntPathRequestMatcher("/actuator/**"))
+                                .requestMatchers(PathPatternRequestMatcher.withDefaults().matcher("/actuator/**"))
                                 .permitAll()
                                 .anyRequest()
                                 .authenticated());

@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Properties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -35,7 +35,7 @@ import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.ws.config.annotation.EnableWs;
-import org.springframework.ws.config.annotation.WsConfigurerAdapter;
+import org.springframework.ws.config.annotation.WsConfigurer;
 import org.springframework.ws.server.EndpointInterceptor;
 import org.springframework.ws.soap.SoapVersion;
 import org.springframework.ws.soap.saaj.SaajSoapMessageFactory;
@@ -56,7 +56,7 @@ import org.springframework.xml.xsd.XsdSchema;
     IslProperties.class,
     CaseLookupProperties.class
 })
-public class SoapConfig extends WsConfigurerAdapter {
+public class SoapConfig implements WsConfigurer {
     private final SoapMetricsInterceptor soapMetricsInterceptor;
 
     public SoapConfig(SoapMetricsInterceptor soapMetricsInterceptor) {
@@ -107,7 +107,7 @@ public class SoapConfig extends WsConfigurerAdapter {
                 restTemplateBuilder
                         .basicAuthentication(
                                 pcssProperties.getUserName(), pcssProperties.getPassword())
-                        .setReadTimeout(
+                        .readTimeout(
                                 Duration.ofSeconds(
                                         Integer.parseInt(pcssProperties.getOrdsReadTimeout())))
                         .build();
@@ -121,7 +121,7 @@ public class SoapConfig extends WsConfigurerAdapter {
                 restTemplateBuilder
                         .basicAuthentication(
                                 demsProperties.getUserName(), demsProperties.getPassword())
-                        .setReadTimeout(
+                        .readTimeout(
                                 Duration.ofSeconds(
                                         Integer.parseInt(demsProperties.getOrdsReadTimeout())))
                         .build();
@@ -133,7 +133,7 @@ public class SoapConfig extends WsConfigurerAdapter {
     public RestTemplate restTemplateCaseLookup(RestTemplateBuilder restTemplateBuilder) {
         var restTemplate =
                 restTemplateBuilder
-                        .setReadTimeout(
+                        .readTimeout(
                                 Duration.ofSeconds(
                                         Integer.parseInt(
                                                 caseLookupProperties.getOrdsReadTimeout())))

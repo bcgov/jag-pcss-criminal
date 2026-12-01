@@ -54,7 +54,7 @@ public class AccessController {
                 new HttpEntity<>(getFileAccessRequest, new HttpHeaders());
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_FILE_ACCESS);
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_FILE_ACCESS);
 
         try {
             HttpEntity<GetFileAccessResponse> resp =

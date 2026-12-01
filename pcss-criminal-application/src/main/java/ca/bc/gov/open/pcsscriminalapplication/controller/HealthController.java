@@ -44,7 +44,7 @@ public class HealthController {
     public GetHealthResponse getHealth(@RequestPayload GetHealth getHealth)
             throws JsonProcessingException, ORDSException {
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + ORDS_HEALTH);
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + ORDS_HEALTH);
 
         try {
             HttpEntity<GetHealthResponse> resp =
@@ -70,7 +70,7 @@ public class HealthController {
     @ResponsePayload
     public GetPingResponse getPing(@RequestPayload GetPing getPing) throws JsonProcessingException {
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_PING);
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_PING);
         try {
             HttpEntity<GetPingResponse> resp =
                     restTemplate.exchange(

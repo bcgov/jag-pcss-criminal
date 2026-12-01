@@ -58,7 +58,7 @@ public class SyncController {
                                         .GetSyncCriminalAppearanceRequest();
 
         UriComponents uriComponents =
-                UriComponentsBuilder.fromHttpUrl(
+                UriComponentsBuilder.fromUriString(
                                 pcssProperties.getHost() + Keys.ORDS_SYNC_APPEARANCE)
                         .queryParam(
                                 Keys.QUERY_AGENT_ID,
@@ -146,7 +146,7 @@ public class SyncController {
                                         .GetSyncCriminalHearingRestrictionRequest();
 
         UriComponents uriComponents =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_SYNC_HEARING)
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_SYNC_HEARING)
                         .queryParam(
                                 Keys.QUERY_AGENT_ID,
                                 getSyncCriminalHearingRestrictionRequest

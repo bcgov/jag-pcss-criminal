@@ -59,7 +59,7 @@ public class HearingController {
                         : new SetHearingRestrictionCriminalRequest();
 
         UriComponentsBuilder builder =
-                UriComponentsBuilder.fromHttpUrl(pcssProperties.getHost() + Keys.ORDS_HEARING);
+                UriComponentsBuilder.fromUriString(pcssProperties.getHost() + Keys.ORDS_HEARING);
 
         HttpEntity<SetHearingRestrictionCriminalRequest> body =
                 new HttpEntity<>(setHearingRestrictionCriminalRequest, new HttpHeaders());
